@@ -1,0 +1,153 @@
+:root {
+    --panel: #0b1117;
+    --line: #1a232d;
+    --text: #c9d4df;
+    --muted: #5d6b78;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    background: #000;
+    color: var(--text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.stage {
+    width: 100%;
+    max-width: 540px;
+    background: #000;
+    border: 1px solid #111;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    cursor: pointer;
+}
+
+.status {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    font-size: 11px;
+    color: var(--muted);
+    padding: 6px 10px;
+}
+
+.status b {
+    color: #e8e8e8;
+    font-weight: 600;
+}
+
+.code {
+    background: var(--panel);
+    border-top: 1px solid var(--line);
+}
+
+.code-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    padding: 6px 10px;
+    border-bottom: 1px solid var(--line);
+    color: #e6edf3;
+}
+
+.run {
+    color: var(--muted);
+}
+
+.dot {
+    color: #3fb950;
+}
+
+.code-body {
+    height: 190px;
+    overflow: hidden;
+    position: relative;
+    font-size: 11px;
+    line-height: 15px;
+}
+
+#lines {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    transition: transform .25s linear;
+}
+
+.ln {
+    display: flex;
+    height: 15px;
+    white-space: pre;
+    overflow: hidden;
+    padding-right: 8px;
+}
+
+.ln .n {
+    width: 40px;
+    text-align: right;
+    padding-right: 12px;
+    color: #3d4a57;
+    flex: none;
+}
+
+.ln.cur {
+    background: #16202b;
+}
+
+.ln.cur .n {
+    color: #c9d4df;
+}
+
+#snd {
+    margin-left: auto;
+    background: #16202b;
+    color: #c9d4df;
+    border: 1px solid #2a3846;
+    border-radius: 4px;
+    font: inherit;
+    padding: 2px 8px;
+    cursor: pointer;
+}
+
+#snd:hover {
+    background: #1d2b3a;
+}
+
+.k {
+    color: #ff7b72;
+}
+
+.s {
+    color: #a5d6ff;
+}
+
+.c {
+    color: #6e7f8f;
+    font-style: italic;
+}
+
+.m {
+    color: #79c0ff;
+}
+
+.f {
+    color: #d2a8ff;
+}
